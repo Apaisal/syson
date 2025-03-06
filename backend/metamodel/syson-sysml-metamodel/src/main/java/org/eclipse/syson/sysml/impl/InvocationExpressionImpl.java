@@ -15,10 +15,12 @@ package org.eclipse.syson.sysml.impl;
 import java.util.List;
 import java.util.Objects;
 
+import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.util.EObjectResolvingEList;
+import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.util.EcoreEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 import org.eclipse.syson.sysml.Expression;
 import org.eclipse.syson.sysml.Feature;
 import org.eclipse.syson.sysml.FeatureDirectionKind;
@@ -39,16 +41,6 @@ import org.eclipse.syson.sysml.SysmlPackage;
  * @generated
  */
 public class InvocationExpressionImpl extends ExpressionImpl implements InvocationExpression {
-    /**
-     * The cached value of the '{@link #getOperand() <em>Operand</em>}' reference list. <!-- begin-user-doc --> <!--
-     * end-user-doc -->
-     *
-     * @see #getOperand()
-     * @generated
-     * @ordered
-     */
-    protected EList<Expression> operand;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
@@ -92,10 +84,26 @@ public class InvocationExpressionImpl extends ExpressionImpl implements Invocati
      */
     @Override
     public EList<Expression> getOperand() {
-        if (this.operand == null) {
-            this.operand = new EObjectResolvingEList<>(Expression.class, this, SysmlPackage.INVOCATION_EXPRESSION__OPERAND);
+        // TODO: implement this method to return the 'Operand' containment reference list
+        // Ensure that you remove @generated or mark it @generated NOT
+        // The list is expected to implement org.eclipse.emf.ecore.util.InternalEList and
+        // org.eclipse.emf.ecore.EStructuralFeature.Setting
+        // so it's likely that an appropriate subclass of org.eclipse.emf.ecore.util.EcoreEList should be used.
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+        switch (featureID) {
+            case SysmlPackage.INVOCATION_EXPRESSION__OPERAND:
+                return ((InternalEList<?>) this.getOperand()).basicRemove(otherEnd, msgs);
         }
-        return this.operand;
+        return super.eInverseRemove(otherEnd, featureID, msgs);
     }
 
     /**
@@ -125,7 +133,7 @@ public class InvocationExpressionImpl extends ExpressionImpl implements Invocati
             case SysmlPackage.INVOCATION_EXPRESSION__ARGUMENT:
                 return !this.getArgument().isEmpty();
             case SysmlPackage.INVOCATION_EXPRESSION__OPERAND:
-                return this.operand != null && !this.operand.isEmpty();
+                return !this.getOperand().isEmpty();
         }
         return super.eIsSet(featureID);
     }

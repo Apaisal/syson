@@ -583,6 +583,66 @@ public class TypeImpl extends NamespaceImpl implements Type {
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
+     * @generated
+     */
+    @Override
+    public EList<Membership> inheritableMemberships(EList<Namespace> excludedNamespaces, EList<Type> excludedTypes, boolean excludeImplied) {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EList<Membership> inheritedMemberships(EList<Namespace> excludedNamespaces, EList<Type> excludedTypes, boolean excludeImplied) {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EList<Multiplicity> multiplicities() {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EList<Membership> nonPrivateMemberships(EList<Namespace> excludedNamespaces, EList<Type> excludedTypes, boolean excludeImplied) {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EList<Membership> removeRedefinedFeatures(EList<Membership> memberships) {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     @Override
@@ -652,6 +712,18 @@ public class TypeImpl extends NamespaceImpl implements Type {
             }
         }
         return false;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EList<Type> supertypes(boolean excludeImplied) {
+        // TODO: implement this method
+        // Ensure that you remove @generated or mark it @generated NOT
+        return null;
     }
 
     /**
@@ -832,12 +904,22 @@ public class TypeImpl extends NamespaceImpl implements Type {
                 return this.directionOf((Feature) arguments.get(0));
             case SysmlPackage.TYPE___DIRECTION_OF_EXCLUDING__FEATURE_ELIST:
                 return this.directionOfExcluding((Feature) arguments.get(0), (EList<Type>) arguments.get(1));
-            case SysmlPackage.TYPE___INHERITED_MEMBERSHIPS__ELIST_BOOLEAN:
-                return this.inheritedMemberships((EList<Type>) arguments.get(0), (Boolean) arguments.get(1));
+            case SysmlPackage.TYPE___INHERITABLE_MEMBERSHIPS__ELIST_ELIST_BOOLEAN:
+                return this.inheritableMemberships((EList<Namespace>) arguments.get(0), (EList<Type>) arguments.get(1), (Boolean) arguments.get(2));
+            case SysmlPackage.TYPE___INHERITED_MEMBERSHIPS__ELIST_ELIST_BOOLEAN:
+                return this.inheritedMemberships((EList<Namespace>) arguments.get(0), (EList<Type>) arguments.get(1), (Boolean) arguments.get(2));
+            case SysmlPackage.TYPE___MULTIPLICITIES:
+                return this.multiplicities();
+            case SysmlPackage.TYPE___NON_PRIVATE_MEMBERSHIPS__ELIST_ELIST_BOOLEAN:
+                return this.nonPrivateMemberships((EList<Namespace>) arguments.get(0), (EList<Type>) arguments.get(1), (Boolean) arguments.get(2));
+            case SysmlPackage.TYPE___REMOVE_REDEFINED_FEATURES__ELIST:
+                return this.removeRedefinedFeatures((EList<Membership>) arguments.get(0));
             case SysmlPackage.TYPE___SPECIALIZES__TYPE:
                 return this.specializes((Type) arguments.get(0));
             case SysmlPackage.TYPE___SPECIALIZES_FROM_LIBRARY__STRING:
                 return this.specializesFromLibrary((String) arguments.get(0));
+            case SysmlPackage.TYPE___SUPERTYPES__BOOLEAN:
+                return this.supertypes((Boolean) arguments.get(0));
         }
         return super.eInvoke(operationID, arguments);
     }
